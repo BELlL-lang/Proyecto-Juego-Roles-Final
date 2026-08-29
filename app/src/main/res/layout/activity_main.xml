@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Configuración de Equipos"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp" />
+
+        <!-- EQUIPO A -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Equipo A (2 Guerreros, 1 Mago, 1 Místico)"
+            android:textStyle="bold"
+            android:textColor="#1E88E5"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqA1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqA1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P1" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqA2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqA2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P2" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqA3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqA3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P3" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqA4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqA4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P4" />
+        </LinearLayout>
+
+        <!-- EQUIPO B -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Equipo B (2 Guerreros, 1 Mago, 1 Místico)"
+            android:textStyle="bold"
+            android:textColor="#E53935"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqB1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqB1" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P1" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqB2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqB2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P2" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqB3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqB3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P3" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Spinner android:id="@+id/spEqB4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <EditText android:id="@+id/etEqB4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P4" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnComenzar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Comenzar Combate" />
+
+    </LinearLayout>
+</ScrollView>

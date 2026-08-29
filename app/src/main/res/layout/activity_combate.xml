@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Indicador de Ronda -->
+    <TextView
+        android:id="@+id/tvRonda"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Ronda: 1 / 15"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:layout_gravity="center_horizontal" />
+
+    <!-- Información del turno actual -->
+    <TextView
+        android:id="@+id/tvTurnoInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Turno actual..."
+        android:textSize="16sp"
+        android:textColor="#388E3C"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Grid de Equipos (Barras de Vida y Nombres) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+        <!-- Columna Equipo A -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Equipo A"
+                android:textStyle="bold"
+                android:textColor="#1E88E5" />
+
+            <TextView android:id="@+id/tvNomA1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P1" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbA1" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/tvNomA2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P2" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbA2" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/tvNomA3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P3" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbA3" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/tvNomA4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P4" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbA4" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- Columna Equipo B -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Equipo B"
+                android:textStyle="bold"
+                android:textColor="#E53935" />
+
+            <TextView android:id="@+id/tvNomB1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P1" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbB1" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/tvNomB2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P2" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbB2" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/tvNomB3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P3" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbB3" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+            <TextView android:id="@+id/tvNomB4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P4" android:textSize="12sp" />
+            <ProgressBar android:id="@+id/pbB4" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Botones de Acción -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="12dp">
+
+        <Button
+            android:id="@+id/btnEstrategia"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="Usar Estrategia" />
+
+        <Button
+            android:id="@+id/btnAtacar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="Atacar" />
+    </LinearLayout>
+
+    <!-- Log de Combate -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Log de Combate:"
+        android:textStyle="bold"
+        android:layout_marginTop="10dp" />
+
+    <ScrollView
+        android:id="@+id/svLog"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#F0F0F0"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/tvLogCombate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¡Comienza la batalla!"
+            android:textColor="#212121"
+            android:textSize="13sp" />
+    </ScrollView>
+
+</LinearLayout>
