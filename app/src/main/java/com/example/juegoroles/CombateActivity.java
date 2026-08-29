@@ -242,12 +242,14 @@ public class CombateActivity extends AppCompatActivity {
             Personaje pa = equipoA.getPersonajes().get(i);
             pbEquipoA[i].setMax(pa.getVidaMax());
             pbEquipoA[i].setProgress(pa.getVidaActual());
-            tvNombresA[i].setText(pa.getNombre() + " (" + pa.getVidaActual() + "/" + pa.getVidaMax() + ")");
+            tvNombresA[i].setText(pa.getNombre() + " (" + pa.getVidaActual() + "/" + pa.getVidaMax() + ")"
+                    + " | ATK:" + pa.getAtaqueTemporal() + " DEF:" + pa.getDefensa());
 
             Personaje pb = equipoB.getPersonajes().get(i);
             pbEquipoB[i].setMax(pb.getVidaMax());
             pbEquipoB[i].setProgress(pb.getVidaActual());
-            tvNombresB[i].setText(pb.getNombre() + " (" + pb.getVidaActual() + "/" + pb.getVidaMax() + ")");
+            tvNombresB[i].setText(pb.getNombre() + " (" + pb.getVidaActual() + "/" + pb.getVidaMax() + ")"
+                    + " | ATK:" + pb.getAtaqueTemporal() + " DEF:" + pb.getDefensa());
         }
     }
 
