@@ -2,7 +2,7 @@
 
 **Nombre del Estudiante:** Daniel Gavilanes, Livinton Peralta, Braddyck Tubay
 **Fecha de Inicio:** 2026-08-28
-**Herramientas de IA Utilizadas:** Gemini, GitHub Copilot
+**Herramientas de IA Utilizadas:** Gemini, GitHub Copilot, Claude Sonnet 4.6
 **Repositorio GitHub:** https://github.com/BELIL-lang/Proyecto-Juego-Roles-Final
 
 ---
@@ -67,6 +67,20 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 * **¿El código funcionó a la primera?** Sí.
 * **Errores o Alucinaciones detectadas:** La primera sugerencia planteaba crear una Activity emergente completa, lo cual resultaba innecesario para un cuadro de diálogo simple.
 * **Modificaciones manuales realizadas:** Implementé la captura del botón del diálogo pasando `null` en el `setPositiveButton` y asignando un `OnClickListener` manual posterior al `.show()`, logrando que la ventana permanezca abierta hasta que se ingrese un entero válido entre 1 y 6.
+
+---
+
+### Iteración 5: Refactor de la estrategia del Místico para desacoplar lógica de la Activity
+* **Objetivo:** Revisar si la lógica del dado y el bono de daño del Místico estaba bien ubicada, ya que todo el cálculo vivía dentro de `CombateActivity` y la clase `Mistico` casi no hacía nada por sí sola.
+* **Herramienta:** Claude Sonnet 4.6
+
+**Prompt Utilizado:**
+> "Te paso mi clase Mistico y mi CombateActivity. Noto que toda la lógica del dado (1-6), la comparación con lo que ingresa el usuario y el cálculo del bono de daño están en la Activity, y la clase Mistico casi no hace nada. ¿Esto está mal en términos de arquitectura POO? ¿Cómo lo reestructuro para que la clase de dominio resuelva su propia estrategia, use alguna interfaz y de paso incorpore algo de concurrencia como pide la rúbrica?"
+
+**Resultado y Análisis Crítico:**
+* **¿El código funcionó a la primera?** Parcialmente.
+* **Errores o Alucinaciones detectadas:** La primera propuesta de la IA seguía dejando el cálculo del dado mezclado con el manejo del `AlertDialog`. Además detecté un bug propio que la IA señaló al revisar el código: el método `resetearDanoAcumulado()` de la clase `Equipo` estaba definido pero nunca se llamaba, por lo que el daño acumulado del equipo crecía sin control durante todo el combate en lugar de reiniciarse tras cada uso del Místico.
+* **Modificaciones manuales realizadas:** Creé la interfaz `EstrategiaInteractiva` con el método `procesarPrediccion(int numeroElegido, int danoAcumuladoEquipo)`, moví ahí toda la lógica del dado y el bono de daño (ahora vive dentro de `Mistico.java`), dejé que `CombateActivity` solo capture el dato del diálogo y delegue el cálculo a la clase de dominio, agregué un `ExecutorService` con `Handler` para procesar la predicción fuera del hilo principal, y agregué la llamada faltante a `resetearDanoAcumulado()` después de cada uso del Místico para corregir el bug del acumulador.
 
 ---
 

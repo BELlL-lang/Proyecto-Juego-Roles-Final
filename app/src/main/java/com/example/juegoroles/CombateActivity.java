@@ -1,14 +1,18 @@
 package com.example.juegoroles;
 import com.example.juegoroles.R;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import java.util.Random;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class CombateActivity extends AppCompatActivity {
 
@@ -27,6 +31,10 @@ public class CombateActivity extends AppCompatActivity {
     private ProgressBar[] pbEquipoB = new ProgressBar[4];
     private TextView[] tvNombresA = new TextView[4];
     private TextView[] tvNombresB = new TextView[4];
+
+    // Hilo secundario para procesar la predicción del Místico sin bloquear la UI.
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,16 +82,17 @@ public class CombateActivity extends AppCompatActivity {
         int index = turnoEquipoA ? turnoPersonajeA : turnoPersonajeB;
         Personaje atacante = atacanteEq.getPersonajes().get(index);
 
-        if (atacante instanceof Mistico) {
-            mostrarDialogoMistico((Mistico) atacante, atacanteEq);
+        if (atacante instanceof EstrategiaInteractiva) {
+            mostrarDialogoMistico((EstrategiaInteractiva) atacante, atacanteEq);
         } else {
-            String res = atacante.usarEstrategia(atacanteEq);            agregarLog("⚡ " + res);
+            String res = atacante.usarEstrategia(atacanteEq);
+            agregarLog("⚡ " + res);
             estrategiaUsada = true;
             actualizarInterfaz();
         }
     }
 
-    private void mostrarDialogoMistico(Mistico mistico, Equipo atacanteEq) {
+    private void mostrarDialogoMistico(EstrategiaInteractiva mistico, Equipo atacanteEq) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Predicción Mística (1 al 6)");
         final EditText input = new EditText(this);
@@ -101,7 +110,7 @@ public class CombateActivity extends AppCompatActivity {
             String texto = input.getText().toString().trim();
 
             if (texto.isEmpty()) {
-                android.widget.Toast.makeText(this, "Ingresa un número", android.widget.Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Ingresa un número", Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -109,27 +118,40 @@ public class CombateActivity extends AppCompatActivity {
             try {
                 numUsuario = Integer.parseInt(texto);
             } catch (Exception e) {
-                android.widget.Toast.makeText(this, "Número inválido", android.widget.Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Número inválido", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (numUsuario < 1 || numUsuario > 6) {
-                android.widget.Toast.makeText(this, "Debe ser estrictamente entre 1 y 6", android.widget.Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Debe ser estrictamente entre 1 y 6", Toast.LENGTH_SHORT).show();
                 return;
             }
 
             dialog.dismiss();
+            btnEstrategia.setEnabled(false);
+            btnAtacar.setEnabled(false);
+            agregarLog("🔮 Consultando los astros...");
 
-            int dado = new java.util.Random().nextInt(6) + 1;
-            if (numUsuario == dado) {
-                int extra = atacanteEq.getUltimoDanoRealTotal();
-                mistico.setAtaqueTemporal(mistico.getAtaqueTemporal() + extra);
-                agregarLog("🎯 ¡Místico acertó el número " + dado + "! Suma +" + extra + " de daño.");
-            } else {
-                agregarLog("❌ Místico falló. Salió " + dado + " (elegiste " + numUsuario + ").");
-            }
-            estrategiaUsada = true;
-            actualizarInterfaz();
+            int danoAcumulado = atacanteEq.getUltimoDanoRealTotal();
+
+            // Concurrencia: el cálculo se delega a un hilo secundario y el
+            // resultado se publica en el hilo principal para no bloquear la UI.
+            executor.execute(() -> {
+                try {
+                    Thread.sleep(400);
+                } catch (InterruptedException ignored) {}
+
+                String resultado = mistico.procesarPrediccion(numUsuario, danoAcumulado);
+
+                mainHandler.post(() -> {
+                    agregarLog(resultado);
+                    atacanteEq.resetearDanoAcumulado();
+                    estrategiaUsada = true;
+                    btnEstrategia.setEnabled(true);
+                    btnAtacar.setEnabled(true);
+                    actualizarInterfaz();
+                });
+            });
         });
     }
 
@@ -232,5 +254,11 @@ public class CombateActivity extends AppCompatActivity {
     private void agregarLog(String texto) {
         tvLogCombate.append("\n" + texto);
         svLog.post(() -> svLog.fullScroll(ScrollView.FOCUS_DOWN));
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdown();
     }
 }

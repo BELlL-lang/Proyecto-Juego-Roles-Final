@@ -1,5 +1,6 @@
 package com.example.juegoroles;
 
+
 public class Guerrero extends Personaje {
     public Guerrero(String nombre) {
         super(nombre, 120, 25, 10);
