@@ -5,7 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ProgressBar;
+import android.widget.GridView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -27,12 +27,9 @@ public class CombateActivity extends AppCompatActivity {
     private ScrollView svLog;
     private Button btnEstrategia, btnAtacar;
 
-    private ProgressBar[] pbEquipoA = new ProgressBar[4];
-    private ProgressBar[] pbEquipoB = new ProgressBar[4];
-    private TextView[] tvNombresA = new TextView[4];
-    private TextView[] tvNombresB = new TextView[4];
+    private GridView gvEquipoA, gvEquipoB;
+    private PersonajeAdapter adapterA, adapterB;
 
-    // Hilo secundario para procesar la predicción del Místico sin bloquear la UI.
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
@@ -59,17 +56,13 @@ public class CombateActivity extends AppCompatActivity {
         btnEstrategia = findViewById(R.id.btnEstrategia);
         btnAtacar = findViewById(R.id.btnAtacar);
 
-        int[] idPbA = {R.id.pbA1, R.id.pbA2, R.id.pbA3, R.id.pbA4};
-        int[] idPbB = {R.id.pbB1, R.id.pbB2, R.id.pbB3, R.id.pbB4};
-        int[] idTvA = {R.id.tvNomA1, R.id.tvNomA2, R.id.tvNomA3, R.id.tvNomA4};
-        int[] idTvB = {R.id.tvNomB1, R.id.tvNomB2, R.id.tvNomB3, R.id.tvNomB4};
+        gvEquipoA = findViewById(R.id.gvEquipoA);
+        gvEquipoB = findViewById(R.id.gvEquipoB);
 
-        for (int i = 0; i < 4; i++) {
-            pbEquipoA[i] = findViewById(idPbA[i]);
-            pbEquipoB[i] = findViewById(idPbB[i]);
-            tvNombresA[i] = findViewById(idTvA[i]);
-            tvNombresB[i] = findViewById(idTvB[i]);
-        }
+        adapterA = new PersonajeAdapter(this, equipoA.getPersonajes());
+        adapterB = new PersonajeAdapter(this, equipoB.getPersonajes());
+        gvEquipoA.setAdapter(adapterA);
+        gvEquipoB.setAdapter(adapterB);
     }
 
     private void ejecutarEstrategia() {
@@ -134,8 +127,6 @@ public class CombateActivity extends AppCompatActivity {
 
             int danoAcumulado = atacanteEq.getUltimoDanoRealTotal();
 
-            // Concurrencia: el cálculo se delega a un hilo secundario y el
-            // resultado se publica en el hilo principal para no bloquear la UI.
             executor.execute(() -> {
                 try {
                     Thread.sleep(400);
@@ -147,8 +138,6 @@ public class CombateActivity extends AppCompatActivity {
                     agregarLog(resultado);
                     atacanteEq.resetearDanoAcumulado();
                     estrategiaUsada = true;
-                    btnEstrategia.setEnabled(true);
-                    btnAtacar.setEnabled(true);
                     actualizarInterfaz();
                 });
             });
@@ -156,6 +145,11 @@ public class CombateActivity extends AppCompatActivity {
     }
 
     private void ejecutarAtaque() {
+        if (!estrategiaUsada) {
+            agregarLog("⚠️ Primero debes usar la Estrategia antes de atacar.");
+            return;
+        }
+
         Equipo atacanteEq = turnoEquipoA ? equipoA : equipoB;
         Equipo defensorEq = turnoEquipoA ? equipoB : equipoA;
 
@@ -165,7 +159,11 @@ public class CombateActivity extends AppCompatActivity {
 
         if (defensor != null) {
             int dano = atacante.realizarAtaque(defensor);
-            atacanteEq.acumularDano(dano);
+
+            if (!(atacante instanceof Mistico)) {
+                atacanteEq.acumularDano(dano);
+            }
+
             agregarLog("⚔️ " + atacante.getNombre() + " inflige " + dano + " de daño a " + defensor.getNombre() +
                     " (Vida restante: " + defensor.getVidaActual() + ")");
         }
@@ -238,19 +236,11 @@ public class CombateActivity extends AppCompatActivity {
         Personaje pActual = (turnoEquipoA ? equipoA : equipoB).getPersonajes().get(turnoEquipoA ? turnoPersonajeA : turnoPersonajeB);
         tvTurnoInfo.setText("Turno de: " + (turnoEquipoA ? "Equipo A" : "Equipo B") + " - " + pActual.getNombre());
 
-        for (int i = 0; i < 4; i++) {
-            Personaje pa = equipoA.getPersonajes().get(i);
-            pbEquipoA[i].setMax(pa.getVidaMax());
-            pbEquipoA[i].setProgress(pa.getVidaActual());
-            tvNombresA[i].setText(pa.getNombre() + " (" + pa.getVidaActual() + "/" + pa.getVidaMax() + ")"
-                    + " | ATK:" + pa.getAtaqueTemporal() + " DEF:" + pa.getDefensa());
+        adapterA.notifyDataSetChanged();
+        adapterB.notifyDataSetChanged();
 
-            Personaje pb = equipoB.getPersonajes().get(i);
-            pbEquipoB[i].setMax(pb.getVidaMax());
-            pbEquipoB[i].setProgress(pb.getVidaActual());
-            tvNombresB[i].setText(pb.getNombre() + " (" + pb.getVidaActual() + "/" + pb.getVidaMax() + ")"
-                    + " | ATK:" + pb.getAtaqueTemporal() + " DEF:" + pb.getDefensa());
-        }
+        btnEstrategia.setEnabled(!estrategiaUsada);
+        btnAtacar.setEnabled(estrategiaUsada);
     }
 
     private void agregarLog(String texto) {

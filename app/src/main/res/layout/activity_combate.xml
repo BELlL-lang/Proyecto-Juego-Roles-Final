@@ -6,7 +6,6 @@
     android:padding="16dp"
     android:background="#121212">
 
-    <!-- Encabezado de Rondas y Turno -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -35,7 +34,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Estado de los Equipos (Columnas A y B) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -43,7 +41,6 @@
         android:layout_marginTop="10dp"
         android:weightSum="2">
 
-        <!-- Columna Equipo A -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -59,72 +56,16 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Personaje A1 -->
-            <TextView
-                android:id="@+id/tvNomA1"
+            <GridView
+                android:id="@+id/gvEquipoA"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="240dp"
                 android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P1 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbA1"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
-
-            <!-- Personaje A2 -->
-            <TextView
-                android:id="@+id/tvNomA2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P2 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbA2"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
-
-            <!-- Personaje A3 -->
-            <TextView
-                android:id="@+id/tvNomA3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P3 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbA3"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
-
-            <!-- Personaje A4 -->
-            <TextView
-                android:id="@+id/tvNomA4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P4 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbA4"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
+                android:numColumns="1"
+                android:verticalSpacing="6dp"
+                android:stretchMode="columnWidth" />
         </LinearLayout>
 
-        <!-- Columna Equipo B -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -140,73 +81,17 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Personaje B1 -->
-            <TextView
-                android:id="@+id/tvNomB1"
+            <GridView
+                android:id="@+id/gvEquipoB"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="240dp"
                 android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P1 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbB1"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
-
-            <!-- Personaje B2 -->
-            <TextView
-                android:id="@+id/tvNomB2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P2 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbB2"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
-
-            <!-- Personaje B3 -->
-            <TextView
-                android:id="@+id/tvNomB3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P3 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbB3"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
-
-            <!-- Personaje B4 -->
-            <TextView
-                android:id="@+id/tvNomB4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="#E0E0E0"
-                android:textSize="12sp"
-                android:text="P4 (100/100)" />
-            <ProgressBar
-                android:id="@+id/pbB4"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="12dp"
-                android:progress="100" />
+                android:numColumns="1"
+                android:verticalSpacing="6dp"
+                android:stretchMode="columnWidth" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Botones de Acción -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -237,7 +122,6 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Log de Combate (Historial de Acciones) -->
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

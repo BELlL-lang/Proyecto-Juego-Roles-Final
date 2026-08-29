@@ -12,7 +12,7 @@ public class Mago extends Personaje {
     public String usarEstrategia(Equipo miEquipo) {
         List<Personaje> vivos = new ArrayList<>();
         for (Personaje p : miEquipo.getPersonajes()) {
-            if (p.estaVivo()) vivos.add(p);
+            if (p != this && p.estaVivo()) vivos.add(p);
         }
 
         if (!vivos.isEmpty()) {
