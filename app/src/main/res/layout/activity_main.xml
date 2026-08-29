@@ -47,6 +47,13 @@
             <EditText android:id="@+id/etEqA4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="Nombre P4" />
         </LinearLayout>
 
+        <Button
+            android:id="@+id/btnConfirmarA"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Confirmar Equipo A" />
+
         <!-- EQUIPO B -->
         <TextView
             android:layout_width="wrap_content"
@@ -78,11 +85,19 @@
         </LinearLayout>
 
         <Button
+            android:id="@+id/btnConfirmarB"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Confirmar Equipo B" />
+
+        <Button
             android:id="@+id/btnComenzar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Comenzar Combate" />
+            android:text="Iniciar Combate"
+            android:enabled="false" />
 
     </LinearLayout>
 </ScrollView>

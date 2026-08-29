@@ -15,9 +15,12 @@ public class MainActivity extends AppCompatActivity {
     private EditText etEqA1, etEqA2, etEqA3, etEqA4;
     private Spinner spEqB1, spEqB2, spEqB3, spEqB4;
     private EditText etEqB1, etEqB2, etEqB3, etEqB4;
-    private Button btnComenzar;
+    private Button btnConfirmarA, btnConfirmarB, btnComenzar;
 
     private final String[] opciones = {"Guerrero", "Mago", "Místico"};
+
+    private Equipo equipoAConfirmado = null;
+    private Equipo equipoBConfirmado = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,24 +29,47 @@ public class MainActivity extends AppCompatActivity {
 
         vincularVistas();
         configurarSpinners();
+        actualizarEstadoBotonComenzar();
 
-        btnComenzar.setOnClickListener(v -> {
+        btnConfirmarA.setOnClickListener(v -> {
             Equipo equipoA = crearEquipo("Equipo A",
                     new Spinner[]{spEqA1, spEqA2, spEqA3, spEqA4},
                     new EditText[]{etEqA1, etEqA2, etEqA3, etEqA4});
 
+            if (validarComposicion(equipoA)) {
+                equipoAConfirmado = equipoA;
+                Toast.makeText(this, "✅ Equipo A confirmado", Toast.LENGTH_SHORT).show();
+                setEquipoHabilitado(false, spEqA1, spEqA2, spEqA3, spEqA4, etEqA1, etEqA2, etEqA3, etEqA4);
+                btnConfirmarA.setEnabled(false);
+            } else {
+                equipoAConfirmado = null;
+                Toast.makeText(this, "El Equipo A debe tener: 2 Guerreros, 1 Mago y 1 Místico", Toast.LENGTH_LONG).show();
+            }
+            actualizarEstadoBotonComenzar();
+        });
+
+        btnConfirmarB.setOnClickListener(v -> {
             Equipo equipoB = crearEquipo("Equipo B",
                     new Spinner[]{spEqB1, spEqB2, spEqB3, spEqB4},
                     new EditText[]{etEqB1, etEqB2, etEqB3, etEqB4});
 
-            if (validarComposicion(equipoA) && validarComposicion(equipoB)) {
-                Intent intent = new Intent(MainActivity.this, CombateActivity.class);
-                intent.putExtra("EQUIPO_A", equipoA);
-                intent.putExtra("EQUIPO_B", equipoB);
-                startActivity(intent);
+            if (validarComposicion(equipoB)) {
+                equipoBConfirmado = equipoB;
+                Toast.makeText(this, "✅ Equipo B confirmado", Toast.LENGTH_SHORT).show();
+                setEquipoHabilitado(false, spEqB1, spEqB2, spEqB3, spEqB4, etEqB1, etEqB2, etEqB3, etEqB4);
+                btnConfirmarB.setEnabled(false);
             } else {
-                Toast.makeText(this, "Cada equipo debe tener: 2 Guerreros, 1 Mago y 1 Místico", Toast.LENGTH_LONG).show();
+                equipoBConfirmado = null;
+                Toast.makeText(this, "El Equipo B debe tener: 2 Guerreros, 1 Mago y 1 Místico", Toast.LENGTH_LONG).show();
             }
+            actualizarEstadoBotonComenzar();
+        });
+
+        btnComenzar.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, CombateActivity.class);
+            intent.putExtra("EQUIPO_A", equipoAConfirmado);
+            intent.putExtra("EQUIPO_B", equipoBConfirmado);
+            startActivity(intent);
         });
     }
 
@@ -68,6 +94,8 @@ public class MainActivity extends AppCompatActivity {
         etEqB3 = findViewById(R.id.etEqB3);
         etEqB4 = findViewById(R.id.etEqB4);
 
+        btnConfirmarA = findViewById(R.id.btnConfirmarA);
+        btnConfirmarB = findViewById(R.id.btnConfirmarB);
         btnComenzar = findViewById(R.id.btnComenzar);
     }
 
@@ -111,5 +139,21 @@ public class MainActivity extends AppCompatActivity {
             else if (p instanceof Mistico) mis++;
         }
         return (g == 2 && m == 1 && mis == 1);
+    }
+
+    private void setEquipoHabilitado(boolean habilitado, Spinner s1, Spinner s2, Spinner s3, Spinner s4,
+                                     EditText e1, EditText e2, EditText e3, EditText e4) {
+        s1.setEnabled(habilitado);
+        s2.setEnabled(habilitado);
+        s3.setEnabled(habilitado);
+        s4.setEnabled(habilitado);
+        e1.setEnabled(habilitado);
+        e2.setEnabled(habilitado);
+        e3.setEnabled(habilitado);
+        e4.setEnabled(habilitado);
+    }
+
+    private void actualizarEstadoBotonComenzar() {
+        btnComenzar.setEnabled(equipoAConfirmado != null && equipoBConfirmado != null);
     }
 }

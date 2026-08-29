@@ -126,6 +126,20 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 
 ---
 
+### Iteración 9: Confirmación de equipos por separado y rotación cíclica del objetivo de ataque
+* **Objetivo:** Auditar la pantalla de selección de equipos y el sistema de targeting contra el enunciado original. El diseño de interfaz especifica un botón "Confirmar Equipo" independiente por cada equipo (A y B), pero mi implementación usaba un único botón "Comenzar Combate" que validaba ambos equipos a la vez. Además, el defensor de cada ataque siempre se elegía como "el primer personaje vivo desde el índice 0" del equipo rival, en vez de rotar entre los objetivos disponibles.
+* **Herramienta:** Claude Sonnet 4.6
+
+**Prompt Utilizado:**
+> "Revisa mi MainActivity.java y Equipo.java contra el enunciado del proyecto. El diseño de la pantalla de selección pide un botón 'Confirmar Equipo' por cada equipo, pero yo tengo un solo botón que arma ambos equipos a la vez. También noto que mis ataques siempre le pegan al primer personaje vivo del equipo rival en vez de rotar el objetivo. ¿Qué estrategia me recomiendas para separar la confirmación por equipo sin romper la validación de composición, y cómo llevo un índice de rotación de objetivos en la clase Equipo sin acoplarlo a la Activity?"
+
+**Resultado y Análisis Crítico:**
+* **¿El código funcionó a la primera?** Sí, siguiendo las pautas sugeridas.
+* **Errores o Alucinaciones detectadas:** Ninguna alucinación; ambos puntos eran desviaciones reales respecto al enunciado que detecté por revisión manual antes de consultar a la IA.
+* **Modificaciones manuales realizadas:** Siguiendo la orientación recibida, agregué los botones `btnConfirmarA` y `btnConfirmarB` en `activity_main.xml`, y reestructuré `MainActivity.java` para que cada equipo se valide y confirme por separado (deshabilitando sus Spinners/EditTexts tras confirmarse), dejando `btnComenzar` deshabilitado hasta que ambos equipos estén confirmados. En `Equipo.java` agregué el método `siguienteDefensor()`, manteniendo un índice interno (`indiceDefensorActual`) que recorre cíclicamente a los personajes vivos del equipo; actualicé `ejecutarAtaque()` en `CombateActivity.java` para usar `siguienteDefensor()` en lugar de `obtenerSiguienteVivo(0)`.
+
+---
+
 ## 3. Resolución de Errores (Debugging)
 
 ### Incidencia 1: Error de serialización en el traspaso de datos entre Activities
@@ -140,4 +154,4 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 * **Error obtenido (Android Studio Build):**
   Cannot resolve symbol 'R.id.pbA1' / 'R.id.tvLogCombate'
 * **Causa raíz:** Inconsistencia entre los identificadores declarados en el código Java y las etiquetas asignadas en los archivos de layout XML tras la reestructuración visual.
-* **Solución aplicada:** Estandaricé los IDs del archivo activity_combate.xml (pbA1 a pbA4, pbB1 a pbB4, svLog, tvLogCombate, btnEstrategia, btnAtacar), ejecuté una limpieza de proyecto con ./gradlew clean y recompilé con éxito (BUILD SUCCESSFUL).
+* **Solución aplicada:** Estandaricé los IDs del archivo activity_combate.xml (pbA1 a pbA4, pbB1 a pbB4, svLog, tvLogCombate, btnEstrategia, btnAtacar), ejecuté una limpieza de proyecto con ./gradlew clean y recompilé con éxito (BUILD SUCCESSFUL). *(Nota: estos ProgressBar individuales correspondían al panel de personajes previo a la migración a GridView descrita en la Iteración 8; tras esa migración, la vida de cada personaje se representa con `pbItemVida` dentro de `item_personaje_combate.xml`, reutilizado por el adaptador para ambos equipos.)*

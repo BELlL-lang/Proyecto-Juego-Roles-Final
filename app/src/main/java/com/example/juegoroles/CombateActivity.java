@@ -155,7 +155,7 @@ public class CombateActivity extends AppCompatActivity {
 
         int index = turnoEquipoA ? turnoPersonajeA : turnoPersonajeB;
         Personaje atacante = atacanteEq.getPersonajes().get(index);
-        Personaje defensor = defensorEq.obtenerSiguienteVivo(0);
+        Personaje defensor = defensorEq.siguienteDefensor();
 
         if (defensor != null) {
             int dano = atacante.realizarAtaque(defensor);

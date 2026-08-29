@@ -8,11 +8,13 @@ public class Equipo implements Serializable {
     private String nombre;
     private List<Personaje> personajes;
     private int ultimoDanoRealTotal;
+    private int indiceDefensorActual;
 
     public Equipo(String nombre) {
         this.nombre = nombre;
         this.personajes = new ArrayList<>();
         this.ultimoDanoRealTotal = 0;
+        this.indiceDefensorActual = 0;
     }
 
     public void agregarPersonaje(Personaje p) {
@@ -39,6 +41,18 @@ public class Equipo implements Serializable {
         for (int i = 0; i < total; i++) {
             Personaje p = personajes.get((indiceInicio + i) % total);
             if (p.estaVivo()) return p;
+        }
+        return null;
+    }
+
+    public Personaje siguienteDefensor() {
+        int total = personajes.size();
+        for (int i = 0; i < total; i++) {
+            int idx = (indiceDefensorActual + i) % total;
+            if (personajes.get(idx).estaVivo()) {
+                indiceDefensorActual = (idx + 1) % total;
+                return personajes.get(idx);
+            }
         }
         return null;
     }
