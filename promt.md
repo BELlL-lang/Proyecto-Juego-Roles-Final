@@ -1,8 +1,9 @@
 # Bitácora de Vibe Coding - Proyecto PAO 2026 I EV
 
-**Nombre del Estudiante:** Daniel gavilanes, Livinton Peralta, Braddyck Tubay
+**Nombre del Estudiante:** Daniel Gavilanes, Livinton Peralta, Braddyck Tubay
 **Fecha de Inicio:** 2026-08-28
 **Herramientas de IA Utilizadas:** Gemini, GitHub Copilot
+**Repositorio GitHub:** https://github.com/BELIL-lang/Proyecto-Juego-Roles-Final
 
 ---
 
@@ -14,21 +15,21 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 ## 2. Registro de Interacciones (Iteraciones)
 
 ### Iteración 1: Estructuración de la jerarquía POO y polimorfismo
-* **Objetivo:** Confirmar el diseño de herencia para la clase abstracta `Personaje` y la implementación de las estrategias individuales en las subclases `Guerrero`, `Mago` y `Mistico`.
+* **Objetivo:** Confirmar el diseño de herencia para la clase abstracta `Personaje` y la implementación de las estrategias individuales en las subclases `Guerrero`, `Mago` y `Mistico`, además de la gestión en `Equipo`.
 * **Herramienta:** Gemini
 
 **Prompt Utilizado:**
-> "Estoy diseñando una jerarquía en Java donde tengo la clase abstracta Personaje y las derivadas Guerrero, Mago y Mistico. En mi diseño, el Guerrero duplica ataque, el Mago cura a un compañero el 25% de su vida actual y el Místico debe pedir un número entre 1 y 6 para activar daño adicional. ¿Cómo me sugieres estructurar el método abstracto usarEstrategia() para que no dependa de la consola y pueda conectarse limpiamente a una interfaz gráfica más adelante?"
+> "Estoy diseñando una jerarquía en Java donde tengo la clase abstracta Personaje y las derivadas Guerrero, Mago y Mistico. En mi diseño, el Guerrero duplica ataque, el Mago cura a un compañero el 25% de su vida actual y el Místico debe pedir un número entre 1 y 6 para activar daño adicional. ¿Cómo me sugieres estructurar el método abstracto usarEstrategia() para que no dependa de la consola y pueda conectarse limpiamente a una interfaz gráfica en Android?"
 
 **Resultado y Análisis Crítico:**
 * **¿El código funcionó a la primera?** Parcialmente.
-* **Errores o Alucinaciones detectadas:** La propuesta inicial incluía el paso directo de un objeto `Scanner` dentro del método del Místico, lo cual acoplaría la lógica a la consola impidiendo su uso en Android.
-* **Modificaciones manuales realizadas:** Rediseñé la firma del método para recibir un callback/listener, permitiendo que la interacción gráfica (`AlertDialog`) se delegue por completo a la Activity sin romper el encapsulamiento de la clase de dominio.
+* **Errores o Alucinaciones detectadas:** La propuesta inicial incluía el paso directo de un objeto `Scanner` y salidas por consola con `System.out.println()`, lo cual acoplaría la lógica impidiendo su uso en Android.
+* **Modificaciones manuales realizadas:** Rediseñé la firma del método para retornar mensajes de estado y delegué la captura de datos del Místico mediante un cuadro de diálogo gráfico (`AlertDialog`) en la Activity sin romper el encapsulamiento de la clase de dominio.
 
 ---
 
 ### Iteración 2: Validación de datos en MainActivity con Spinners
-* **Objetivo:** Implementar la captura de configuración de equipos y asegurar la regla de negocio de composición (2 Guerreros, 1 Mago, 1 Místico).
+* **Objetivo:** Implementar la captura de configuración de equipos y asegurar la regla de negocio de composición exacta (2 Guerreros, 1 Mago, 1 Místico).
 * **Herramienta:** Gemini
 
 **Prompt Utilizado:**
@@ -36,13 +37,13 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 
 **Resultado y Análisis Crítico:**
 * **¿El código funcionó a la primera?** Sí.
-* **Errores o Alucinaciones detectadas:** La lógica sugerida asumía que los campos de texto siempre tendrían contenido y arrojaba strings vacíos como nombres de personajes.
+* **Errores o Alucinaciones detectadas:** La lógica sugerida asumía que los campos de texto siempre tendrían contenido y arrojaba cadenas vacías como nombres de personajes si el usuario no ingresaba texto.
 * **Modificaciones manuales realizadas:** Agregué una comprobación con operador ternario para que, en caso de que el `EditText` quede vacío, se asigne automáticamente un nombre descriptivo por defecto (por ejemplo: `Guerrero 1`).
 
 ---
 
 ### Iteración 3: Manejo del Scroll dinámico en el registro de combate
-* **Objetivo:** Lograr que el `ScrollView` que contiene el log de eventos se desplace automáticamente hacia abajo en cada ataque realizado.
+* **Objetivo:** Lograr que el `ScrollView` que contiene el log de eventos se desplace automáticamente hacia abajo en cada ataque o acción realizada.
 * **Herramienta:** Gemini
 
 **Prompt Utilizado:**
@@ -55,8 +56,32 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 
 ---
 
+### Iteración 4: Validación estricta en tiempo de ejecución para el Místico
+* **Objetivo:** Restringir el diálogo del Místico para que no permita enviar datos vacíos ni números fuera del rango del dado (1 al 6), impidiendo el cierre accidental de la ventana.
+* **Herramienta:** Gemini
+
+**Prompt Utilizado:**
+> "Modifiqué el diálogo del Místico en Android para pedir un número del 1 al 6, pero cuando presiono el botón 'Aceptar' con el campo vacío o con un número mayor a 6, el AlertDialog se cierra de todas formas. ¿Cómo intercepto el evento del botón positivo para validar el rango y evitar que se cierre la ventana si el valor es incorrecto?"
+
+**Resultado y Análisis Crítico:**
+* **¿El código funcionó a la primera?** Sí.
+* **Errores o Alucinaciones detectadas:** La primera sugerencia planteaba crear una Activity emergente completa, lo cual resultaba innecesario para un cuadro de diálogo simple.
+* **Modificaciones manuales realizadas:** Implementé la captura del botón del diálogo pasando `null` en el `setPositiveButton` y asignando un `OnClickListener` manual posterior al `.show()`, logrando que la ventana permanezca abierta hasta que se ingrese un entero válido entre 1 y 6.
+
+---
+
 ## 3. Resolución de Errores (Debugging)
 
+### Incidencia 1: Error de serialización en el traspaso de datos entre Activities
 * **Error obtenido (Logcat/Consola):**
-  ```text
   java.lang.RuntimeException: Parcelable encountered ClassNotFoundException reading a Serializable object
+* **Causa raíz:** Las subclases Guerrero, Mago, Mistico y los atributos internos de Equipo no implementaban formalmente la interfaz java.io.Serializable, lo que causaba un fallo de deserialización al intentar recuperar los extras del Intent en CombateActivity.
+* **Solución aplicada:** Implementé implements Serializable en la clase base Personaje, extendiéndose automáticamente a todas sus clases derivadas y a la clase contenedora Equipo.
+
+---
+
+### Incidencia 2: Discrepancias de identificadores en activity_combate.xml
+* **Error obtenido (Android Studio Build):**
+  Cannot resolve symbol 'R.id.pbA1' / 'R.id.tvLogCombate'
+* **Causa raíz:** Inconsistencia entre los identificadores declarados en el código Java y las etiquetas asignadas en los archivos de layout XML tras la reestructuración visual.
+* **Solución aplicada:** Estandaricé los IDs del archivo activity_combate.xml (pbA1 a pbA4, pbB1 a pbB4, svLog, tvLogCombate, btnEstrategia, btnAtacar), ejecuté una limpieza de proyecto con ./gradlew clean y recompilé con éxito (BUILD SUCCESSFUL).
