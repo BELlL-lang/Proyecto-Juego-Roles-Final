@@ -88,15 +88,39 @@ public class CombateActivity extends AppCompatActivity {
         builder.setTitle("Predicción Mística (1 al 6)");
         final EditText input = new EditText(this);
         input.setHint("Ingresa un número entre 1 y 6");
+        input.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         builder.setView(input);
 
-        builder.setPositiveButton("Predecir", (dialog, which) -> {
-            int numUsuario = 0;
-            try {
-                numUsuario = Integer.parseInt(input.getText().toString());
-            } catch (Exception ignored) {}
+        builder.setPositiveButton("Predecir", null);
+        builder.setCancelable(false);
 
-            int dado = new Random().nextInt(6) + 1;
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String texto = input.getText().toString().trim();
+
+            if (texto.isEmpty()) {
+                android.widget.Toast.makeText(this, "Ingresa un número", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            int numUsuario;
+            try {
+                numUsuario = Integer.parseInt(texto);
+            } catch (Exception e) {
+                android.widget.Toast.makeText(this, "Número inválido", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (numUsuario < 1 || numUsuario > 6) {
+                android.widget.Toast.makeText(this, "Debe ser estrictamente entre 1 y 6", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            dialog.dismiss();
+
+            int dado = new java.util.Random().nextInt(6) + 1;
             if (numUsuario == dado) {
                 int extra = atacanteEq.getUltimoDanoRealTotal();
                 mistico.setAtaqueTemporal(mistico.getAtaqueTemporal() + extra);
@@ -107,8 +131,6 @@ public class CombateActivity extends AppCompatActivity {
             estrategiaUsada = true;
             actualizarInterfaz();
         });
-        builder.setCancelable(false);
-        builder.show();
     }
 
     private void ejecutarAtaque() {
