@@ -98,6 +98,34 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 
 ---
 
+### Iteración 7: Corrección de reglas de negocio en el flujo de combate
+* **Objetivo:** Auditar la lógica de turnos y estrategias contra el enunciado original, luego de comparar el comportamiento actual de la app con lo especificado en el documento del proyecto.
+* **Herramienta:** Claude Sonnet 4.6
+
+**Prompt Utilizado:**
+> "Revisando mi CombateActivity contra el enunciado, encontré 3 posibles fallas de lógica: (1) se puede pulsar 'Atacar' sin haber usado antes 'Estrategia', cuando el enunciado dice que la estrategia se activa antes de cada ataque; (2) el daño que el propio Místico inflige se está sumando a su propio acumulado de bono, cuando debería sumar solo el daño de sus compañeros; (3) el Mago puede seleccionarse a sí mismo como objetivo de curación, cuando el requisito dice que debe curar a 'un compañero de equipo'. ¿Confirmas si son errores reales y cómo los corrijo sin romper el resto del flujo?"
+
+**Resultado y Análisis Crítico:**
+* **¿El código funcionó a la primera?** Parcialmente.
+* **Errores o Alucinaciones detectadas:** Confirmé que los 3 puntos eran errores reales de lógica de negocio, no alucinaciones de la IA. La primera propuesta para bloquear el botón "Atacar" solo deshabilitaba el botón visualmente pero no impedía la ejecución del método si se forzaba el evento, por lo que pedí reforzar también la validación dentro del propio método `ejecutarAtaque()`.
+* **Modificaciones manuales realizadas:** Agregué `if (!estrategiaUsada) return;` al inicio de `ejecutarAtaque()` como validación de respaldo; envolví la acumulación de daño con `if (!(atacante instanceof Mistico)) { atacanteEq.acumularDano(dano); }` para excluir el daño propio del Místico; y en `Mago.java` agregué la condición `p != this` al filtrar la lista de aliados vivos, para que nunca pueda seleccionarse a sí mismo como objetivo de curación.
+
+---
+
+### Iteración 8: Migración del panel de personajes a GridView con adaptador
+* **Objetivo:** El enunciado del proyecto especifica que el panel de equipos debe mostrarse mediante un control `GridView`, pero mi implementación usaba `LinearLayout` con vistas individuales fijas (`pbA1`...`pbB4`). Quería alinear la interfaz al control gráfico solicitado.
+* **Herramienta:** Claude Sonnet 4.6
+
+**Prompt Utilizado:**
+> "Mi activity_combate.xml usa LinearLayout con 4 TextView y 4 ProgressBar fijos por equipo, pero el enunciado pide explícitamente un GridView para el panel de personajes. ¿Cómo migro esto a un GridView real con su adaptador, mostrando nombre, vida, ataque y defensa de cada personaje, sin romper la lógica que ya tengo en CombateActivity?"
+
+**Resultado y Análisis Crítico:**
+* **¿El código funcionó a la primera?** Sí, con ajustes menores de nombres de variables para que coincidieran con mis IDs existentes en el XML.
+* **Errores o Alucinaciones detectadas:** Ninguna alucinación grave; sí tuve que revisar que el `ViewHolder` dentro del adaptador reutilizara correctamente las vistas recicladas del `GridView` para no perder rendimiento ni duplicar información al hacer scroll.
+* **Modificaciones manuales realizadas:** Creé el layout `item_personaje_combate.xml` para representar una celda del grid, creé la clase `PersonajeAdapter` (extiende `BaseAdapter`) que conecta la lista de `Personaje` de cada `Equipo` con el `GridView`, reemplacé los 8 `TextView`/`ProgressBar` individuales del XML por dos elementos `GridView` (`gvEquipoA`, `gvEquipoB`), y simplifiqué `actualizarInterfaz()` para que solo llame a `adapterA.notifyDataSetChanged()` y `adapterB.notifyDataSetChanged()` en lugar de actualizar cada vista manualmente.
+
+---
+
 ## 3. Resolución de Errores (Debugging)
 
 ### Incidencia 1: Error de serialización en el traspaso de datos entre Activities
