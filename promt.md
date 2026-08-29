@@ -84,6 +84,20 @@ Mi enfoque para desarrollar el proyecto consistió en construir primero el model
 
 ---
 
+### Iteración 6: Visualización de estadísticas de ataque y defensa en el panel de combate
+* **Objetivo:** Verificar si el panel de personajes en `CombateActivity` cumplía con todo lo pedido en el diseño de interfaz, ya que solo mostraba nombre y vida, pero no las estadísticas de ataque y defensa.
+* **Herramienta:** Claude Sonnet 4.6
+
+**Prompt Utilizado:**
+> "Te paso mi CombateActivity. Actualmente el panel de cada personaje solo muestra nombre y vida en el TextView, pero según el enunciado del proyecto también debería mostrarse el ataque y la defensa de cada personaje en pantalla. ¿Cómo agrego esa información sin tener que rediseñar todo el layout XML?"
+
+**Resultado y Análisis Crítico:**
+* **¿El código funcionó a la primera?** Sí.
+* **Errores o Alucinaciones detectadas:** Ninguna; la sugerencia reutilizó directamente los `TextView` ya existentes (`tvNomA1`...`tvNomB4`) en lugar de proponer nuevos elementos de layout, lo cual evitó cambios innecesarios en el XML.
+* **Modificaciones manuales realizadas:** Amplié la construcción del texto en `actualizarInterfaz()` para concatenar `getAtaqueTemporal()` y `getDefensa()` de cada personaje junto al nombre y la vida, verificando en el emulador que los valores se actualizaran correctamente en cada turno.
+
+---
+
 ## 3. Resolución de Errores (Debugging)
 
 ### Incidencia 1: Error de serialización en el traspaso de datos entre Activities
